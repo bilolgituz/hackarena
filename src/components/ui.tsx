@@ -125,3 +125,54 @@ export function Input({
     </div>
   );
 }
+
+export function CyberGrid() {
+  return (
+    <div className="absolute inset-0 pointer-events-none overflow-hidden" aria-hidden="true">
+      <div className="absolute inset-0 bg-[linear-gradient(rgba(249,115,22,0.04)_1px,transparent_1px),linear-gradient(90deg,rgba(249,115,22,0.04)_1px,transparent_1px)] bg-[size:48px_48px]" />
+      <motion.div
+        className="absolute inset-x-0 h-px bg-gradient-to-r from-transparent via-orange/30 to-transparent"
+        animate={{ y: ['0%', '100%'] }}
+        transition={{ duration: 8, repeat: Infinity, ease: 'linear' }}
+      />
+    </div>
+  );
+}
+
+export function HexPattern() {
+  return (
+    <svg className="absolute inset-0 w-full h-full pointer-events-none opacity-[0.03]" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <defs>
+        <pattern id="hex" x="0" y="0" width="60" height="52" patternUnits="userSpaceOnUse">
+          <polygon points="30,2 56,17 56,43 30,58 4,43 4,17" fill="none" stroke="white" strokeWidth="0.5" />
+        </pattern>
+      </defs>
+      <rect width="100%" height="100%" fill="url(#hex)" />
+    </svg>
+  );
+}
+
+export function FloatingCode() {
+  const snippets = [
+    '0x4A2F', 'AES-256', 'RSA-4096', 'SHA-512', 'pentest', 'pwn3d!', '0xDEAD', 'r00t#', '0xCAFE',
+    'CVE-2024', 'CTF{', '0xBEEF', 'base64', 'nmap -sV', 'burp', 'metasploit'
+  ];
+  return (
+    <div className="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden="true">
+      {snippets.map((s, i) => (
+        <motion.div
+          key={i}
+          className="absolute font-mono text-[10px] text-white/[0.05] whitespace-nowrap"
+          style={{
+            left: `${(i * 7) % 95}%`,
+            top: `${(i * 13) % 90}%`,
+          }}
+          animate={{ opacity: [0.02, 0.08, 0.02], y: [0, -10, 0] }}
+          transition={{ duration: 8 + i, repeat: Infinity, delay: i * 0.5 }}
+        >
+          {s}
+        </motion.div>
+      ))}
+    </div>
+  );
+}
